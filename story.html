@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvenAlpha · the buy-side desk for travel inventory</title>
+<meta name="claude:search" content="Showcase website for InvenAlpha, a hackathon prototype that plans which hotel rooms and flight seats a travel company should pre-buy within a budget. Visitors move a budget slider and risk dial to see profit and worst-case outcomes, read stress tests, a sample procurement playbook and backtest results. Styled like an airport split-flap departure board on cool paper-white pages; similar to a fintech product landing page.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/martian-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/martian-mono@5/600.css">
+<script src="data.js"></script>
+<style>
+:root{color-scheme:light;
+  --paper:#F3F5F8; --ink:#13233A; --ink2:#51627A; --rule:#C9D2DE;
+  --board:#1B1F24; --flap:#2A3038; --amber:#FFC53D;
+  --gain:#0F8B6C; --loss:#C8372D; --sky:#2F6FDB;
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Martian Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule)}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo b{display:inline-block;background:var(--ink);color:var(--amber);padding:0 6px;margin-left:2px;border-radius:3px;font-family:var(--mono);font-size:16px;font-weight:600}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{color:var(--ink);text-decoration:none}
+nav ul a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding:64px 0 72px}
+h1{font-size:clamp(40px,5.4vw,70px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 22px}
+.lede{font-size:20px;color:var(--ink2);max-width:34ch;margin:0 0 30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 20px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.p{background:var(--ink);color:#fff}
+.btn.s{border:1.5px solid var(--ink);color:var(--ink)}
+/* departure board */
+.board{background:var(--board);border-radius:10px;padding:18px 18px 14px;box-shadow:0 30px 60px -30px rgba(19,35,58,.55)}
+.bhead{display:flex;justify-content:space-between;color:#9AA4B1;font:600 11px var(--mono);padding:0 4px 10px;border-bottom:1px solid #333a43;margin-bottom:8px}
+.bhead span:first-child{color:var(--amber)}
+.row{display:grid;grid-template-columns:1.45fr 1.15fr .55fr .8fr;gap:8px;padding:5px 0;font:400 13px var(--mono)}
+.row.h{color:#7E8896;font-size:10.5px;padding-bottom:4px}
+.cell{display:flex;gap:2px;overflow:hidden}
+.f{display:inline-block;min-width:.72em;text-align:center;background:var(--flap);color:#ECEFF3;border-radius:2px;padding:3px 0;position:relative}
+.f::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #15181c}
+.cell.act .f{color:var(--amber)}
+.cell.pl .f{color:#5BD6A9}
+.flip{animation:flip .09s linear}
+@keyframes flip{50%{transform:scaleY(.15)}}
+.bfoot{color:#7E8896;font:400 11px var(--mono);padding:10px 4px 0;border-top:1px solid #333a43;margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+section{padding:72px 0;border-top:1px solid var(--rule)}
+h2{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.025em;line-height:1.1;margin:0 0 14px;font-weight:800;max-width:24ch}
+.intro{color:var(--ink2);max-width:62ch;margin:0 0 36px;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.fact{padding:22px 24px 6px 0}
+.fact+.fact{padding-left:24px;border-left:1px solid var(--rule)}
+.fact .n{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.fact p{color:var(--ink2);margin:10px 0 0;font-size:15px;max-width:32ch}
+.neg{color:var(--loss)} .pos{color:var(--gain)}
+/* demo */
+.demo{display:grid;grid-template-columns:330px 1fr;gap:40px}
+.ctrl label{display:block;font-weight:600;margin:0 0 6px}
+.ctrl output{font:600 15px var(--mono);float:right}
+input[type=range]{width:100%;accent-color:var(--ink);margin:0 0 26px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:26px}
+.seg button{flex:1;border:0;background:none;padding:9px 0;font:600 14px var(--mono);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.read{border-top:2px solid var(--ink)}
+.read div{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+.read span{color:var(--ink2);font-size:15px}
+.read b{font:600 18px var(--mono)}
+.call{margin-top:18px;background:#E3E9F1;border-left:4px solid var(--ink);padding:14px 16px;font-size:15px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--sans)}
+.chart text[font-family]{font-family:var(--mono)}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--ink2);margin:6px 0 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);border-top:2px solid var(--ink)}
+.steps li{padding:16px 14px 0 0}
+.steps li+li{padding-left:14px;border-left:1px solid var(--rule)}
+.steps .k{font:600 13px var(--mono);color:var(--ink2)}
+.steps h3{font-size:17px;margin:8px 0 6px;letter-spacing:-.01em}
+.steps p{font-size:14px;color:var(--ink2);margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-weight:600;color:var(--ink2);padding:8px 10px 8px 0;border-bottom:2px solid var(--ink);font-size:13.5px}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.m{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.tag{font:600 12px var(--mono);padding:2px 6px;border-radius:3px;background:#E3E9F1;white-space:nowrap}
+.tag.w{background:#FFF1C9}
+.scroll{overflow-x:auto}
+figure{margin:0}
+figure img{width:100%;border:1px solid var(--rule);border-radius:8px;display:block;background:#0A101C}
+figcaption{color:var(--ink2);font-size:14px;margin-top:10px}
+.note{color:var(--ink2);font-size:14.5px;max-width:70ch}
+footer{border-top:2px solid var(--ink);padding:36px 0 60px;color:var(--ink2);font-size:14.5px}
+@media (max-width:920px){
+  .hero,.demo,.two{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .fact+.fact{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li+li{padding-left:0;border-left:0}
+  .steps li{padding:16px 10px 10px 0;border-bottom:1px solid var(--rule)}
+  nav ul{display:none}
+  .row{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+  <div class="logo">Inven<b>α</b></div>
+  <ul><li><a href="#demo">Live demo</a></li><li><a href="#how">How it works</a></li><li><a href="#signals">Signals</a></li><li><a href="#risk">Stress tests</a></li><li><a href="#proof">Results</a></li><li><a href="#build">Architecture</a></li></ul>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Buy travel inventory the way a trading desk buys risk.</h1>
+    <p class="lede" style="margin-bottom:10px;font-size:15px">The Musafirs · IIT Guwahati · TBO VoyageHack 4.0</p>
+    <p class="lede">InvenAlpha tells TBO which hotel rooms and flight seats to pre-buy, how many, when, at what price, and when to cut losses, inside one budget.</p>
+    <div class="btns"><a class="btn p" href="index.html">Open the working desk</a><a class="btn s" href="#demo">Budget simulator</a><a class="btn s" href="#how">See the pipeline</a></div>
+  </div>
+  <div class="board" role="table" aria-label="Tonight's buy list">
+    <div class="bhead"><span>TONIGHT'S BOOK</span><span id="bmeta"></span></div>
+    <div class="row h" role="row"><span>SKU</span><span>CALL</span><span>QTY</span><span>EXP P&amp;L</span></div>
+    <div id="rows"></div>
+    <div class="bfoot"><span id="bf1"></span><span id="bf2"></span></div>
+  </div>
+</header>
+
+<section aria-labelledby="why">
+  <h2 id="why">The rule of thumb loses money in bad seasons.</h2>
+  <p class="intro">Today's practice: forecast from last year, buy everything now, rank by markup. We replayed it against InvenAlpha in <span id="nw"></span> independent simulated markets, each with its own history and an unseen test season.</p>
+  <div class="facts" id="facts"></div>
+</section>
+
+<section id="demo" aria-labelledby="dh">
+  <h2 id="dh">Move the budget. Watch profit and downside move with it.</h2>
+  <p class="intro">Every point is a full Mean-CVaR optimisation over 240 hotel and air SKUs and 300 correlated futures. The marginal line shows where extra capital stops paying.</p>
+  <div class="demo">
+    <div class="ctrl">
+      <label for="b">Budget <output id="bo"></output></label>
+      <input id="b" type="range" min="0" max="10" step="1" value="6">
+      <label for="h">Hurdle rate on the last rupee <output id="ho"></output></label>
+      <input id="h" type="range" min="0" max="16" step="1" value="8">
+      <label id="lam-l">Risk aversion λ</label>
+      <div class="seg" role="group" aria-labelledby="lam-l" id="lam"></div>
+      <div class="read" id="read"></div>
+      <div class="call" id="call"></div>
+    </div>
+    <div>
+      <svg class="chart" id="fchart" viewBox="0 0 760 360" role="img" aria-label="Budget frontier"></svg>
+      <div class="legend"><span><i style="background:var(--gain)"></i>Expected profit</span><span><i style="background:var(--loss)"></i>Worst-5% profit</span><span><i style="background:#9DB3CF;height:10px"></i>Marginal profit per extra rupee</span></div>
+      <svg class="chart" id="dchart" viewBox="0 0 760 210" role="img" aria-label="Risk dial" style="margin-top:22px"></svg>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="hh">
+  <h2 id="hh">Seven stages, every night. A re-solve in seconds when you ask a what-if.</h2>
+  <p class="intro">Each stage replaces a guess with a model, and each model beats a simpler baseline before it earns its place.</p>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<section id="signals" aria-labelledby="sh">
+  <div class="two">
+    <div>
+      <h2 id="sh">Search interest is a four-to-eight week early warning.</h2>
+      <p class="intro">A lead-lag scan correlates every source with future demand per destination. Search moves first, so the forecast reads it, and the desk buys before prices climb.</p>
+      <svg class="chart" id="schart" viewBox="0 0 520 330" role="img" aria-label="Search lead time by destination"></svg>
+    </div>
+    <div class="scroll">
+      <table><thead><tr><th>Source</th><th>Signal</th><th>Why it is in the model</th></tr></thead>
+      <tbody id="src"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="risk" aria-labelledby="rh">
+  <h2 id="rh">Same book, shocked futures. The stop-loss is a number, not a hope.</h2>
+  <p class="intro">Worst-5% season profit under each stress, for the same budget. The markup rule piles into thin-margin, non-refundable blocks; the desk spreads risk across destinations and contract types.</p>
+  <svg class="chart" id="rchart" viewBox="0 0 1120 330" role="img" aria-label="Stress test results"></svg>
+  <div class="legend"><span><i style="background:var(--ink)"></i>InvenAlpha</span><span><i style="background:#8FA3BC"></i>Per-SKU newsvendor</span><span><i style="background:var(--loss)"></i>Markup-first rule</span></div>
+</section>
+
+<section aria-labelledby="ph">
+  <h2 id="ph">The playbook a buyer signs.</h2>
+  <p class="intro">Each line carries a buy date, a sell band, a release deadline, a stop-loss trigger and the reasons behind it. Buyers approve, override or reject; every decision is logged.</p>
+  <div class="scroll"><table><thead><tr><th>#</th><th>SKU</th><th>Call</th><th>Qty</th><th>Unit cost</th><th>Sell band</th><th>Exp. profit</th><th>Stop-loss trigger</th><th>Why</th></tr></thead><tbody id="pb"></tbody></table></div>
+</section>
+
+<section aria-labelledby="ch">
+  <div class="two">
+    <div>
+      <h2 id="ch">Contract terms are options. We price them.</h2>
+      <p class="intro">A release right lets TBO hand back unsold rooms before a deadline. The contract desk values that right per unit, so buyers walk into a negotiation knowing the most it is worth paying.</p>
+    </div>
+    <div class="scroll"><table><thead><tr><th>SKU</th><th>Now</th><th>Ask</th><th>Worth per unit</th><th>Advice</th></tr></thead><tbody id="ct"></tbody></table></div>
+  </div>
+</section>
+
+<section id="proof" aria-labelledby="prh">
+  <h2 id="prh">Scored on seasons the models never saw.</h2>
+  <p class="intro" id="proofi"></p>
+  <div class="scroll"><table><thead><tr><th>Buying policy</th><th>Expected profit</th><th>Worst-5% profit</th><th>Loss chance</th><th>Slump: expected</th><th>Slump: loss chance</th></tr></thead><tbody id="mw"></tbody></table></div>
+  <p class="note" style="margin-top:18px">Honest read: the probabilistic forecast and scenario engine drive most of the gain. A per-SKU newsvendor fed the same forecasts lands within about 1% on profit; InvenAlpha adds what it cannot express: one budget across hotel and air, destination exposure caps, buy-now-or-wait timing, the risk dial, a hard stop-loss and the price of the next rupee.</p>
+</section>
+
+<section id="build" aria-labelledby="bh">
+  <h2 id="bh">Built to drop into TBO with one connector.</h2>
+  <p class="intro">Sources talk to a schema, not to models. Swap the simulator for TBO's warehouse and nothing downstream changes. Read-only pull, REST out, zero change to the live booking flow.</p>
+  <figure><img src="architecture.png" alt="Architecture: sources, connector layer, feature store, models, risk engine, API, cockpit, approval log with nightly feedback"><figcaption>Five layers. Dashed line: approved decisions and actual sales feed tomorrow's run.</figcaption></figure>
+  <div class="two" style="margin-top:44px">
+    <figure><img src="cockpit.png" alt="InvenAlpha cockpit overview screen"><figcaption>The running cockpit: nine screens for buyers, revenue, risk and the ML team.</figcaption></figure>
+    <div class="scroll"><table><thead><tr><th>Stage</th><th>Measured</th></tr></thead><tbody id="log"></tbody></table>
+    <p class="note" style="margin-top:14px">Stack: Python, LightGBM, SciPy HiGHS, FastAPI, Streamlit, Docker. 10 automated tests. Rollout: backtest on TBO history, shadow mode with no spend, 5% budget pilot, then scale by destination.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p><b style="color:var(--ink)">InvenAlpha</b> · TBO VoyageHack 4.0 · Team The Musafirs: Samiksha Mitra and Rupangkan Mazumdar, IIT Guwahati</p>
+  <p class="note">All figures come from a synthetic market calibrated to public data (hotel booking and fare datasets, holiday calendars). They are not TBO data. Refund shares, release deadlines and pre-buy discounts are simulation assumptions to validate with TBO. A modelled CVaR limit is a risk target, not a guaranteed financial stop-loss.</p>
+</footer>
+</div>
+
+<script>
+const D = window.IA, $ = s => document.querySelector(s);
+const cr = (x, d = 2) => (x < 0 ? "−" : "") + "₹" + Math.abs(x / 1e7).toFixed(d) + " Cr";
+const lk = x => "₹" + (x / 1e5).toFixed(1) + " L";
+const pct = x => (x * 100).toFixed(0) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* departure board */
+const CH = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-₹.,";
+function flapCell(text, w, cls) {
+  const c = document.createElement("span"); c.className = "cell " + (cls || "");
+  const t = text.padEnd(w).slice(0, w);
+  [...t].forEach((ch, i) => {
+    const f = document.createElement("span"); f.className = "f"; f.textContent = reduce ? ch : " ";
+    c.appendChild(f);
+    if (!reduce) {
+      let n = 0, steps = 4 + ((i * 7) % 9);
+      const tick = () => {
+        n++; f.classList.remove("flip"); void f.offsetWidth; f.classList.add("flip");
+        f.textContent = n >= steps ? ch : CH[Math.floor(Math.random() * CH.length)];
+        if (n < steps) setTimeout(tick, 70);
+      };
+      setTimeout(tick, 200 + i * 25);
+    }
+  });
+  return c;
+}
+D.board.forEach(r => {
+  const row = document.createElement("div"); row.className = "row"; row.setAttribute("role", "row");
+  const act = r.action.startsWith("WAIT") ? r.action.replace("WAIT, buy at ", "WAIT ") : r.action;
+  row.append(flapCell(r.sku_id.replace(/-W/, " W"), 15), flapCell(act, 11, "act"),
+             flapCell(String(r.buy_qty), 4), flapCell((r.exp_profit / 1e5).toFixed(1) + "L", 6, "pl"));
+  $("#rows").appendChild(row);
+});
+const S = D.summary;
+$("#bmeta").textContent = "240 SKUS · HOTEL+AIR";
+$("#bf1").textContent = "CAPITAL " + cr(S.spend, 1) + "  EXP " + cr(S.exp_profit) + "  P5 " + cr(S.p5_profit);
+$("#bf2").textContent = (D.actions["BUY NOW"] || 0) + " BUY · " + (D.actions["WAIT"] || 0) + " WAIT · " + (D.actions["SKIP"] || 0) + " SKIP";
+
+/* facts */
+const mw = (w, p) => D.multiworld.find(r => r.world === w && r.policy.startsWith(p));
+$("#nw").textContent = D.nworlds;
+const tb = mw("base", "Today"), ib = mw("base", "InvenAlpha"), ts = mw("slump", "Today"), is = mw("slump", "InvenAlpha");
+$("#facts").innerHTML = [
+  [`<span class="neg">${cr(tb.exp_profit)}</span> → <span class="pos">${cr(ib.exp_profit)}</span>`, "Average season profit on a ₹30 Cr book: today's practice versus InvenAlpha."],
+  [`<span class="neg">${pct(tb.loss_prob)}</span> → <span class="pos">${pct(ib.loss_prob)}</span>`, "Share of seasons that end in a loss. The rule of thumb is close to a coin flip."],
+  [`<span class="neg">${cr(ts.exp_profit, 1)}</span> → <span class="pos">${cr(is.exp_profit, 1)}</span>`, "In a 25% demand slump the old rule loses crores; the desk stays profitable on average."]
+].map(([n, p]) => `<div class="fact"><div class="n">${n}</div><p>${p}</p></div>`).join("");
+
+/* svg helpers */
+const NS = "http://www.w3.org/2000/svg";
+function el(svg, tag, a, txt) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+function axes(svg, W, H, m, xs, ys, xt, yt, xf, yf) {
+  ys.forEach(v => { const y = yt(v); el(svg, "line", {x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: "#D9E0E9"}); el(svg, "text", {x: m.l - 8, y: y + 4, "text-anchor": "end", "font-size": 12, fill: "#51627A", "font-family": "Martian Mono"}, yf(v)); });
+  xs.forEach(v => el(svg, "text", {x: xt(v), y: H - m.b + 20, "text-anchor": "middle", "font-size": 12, fill: "#51627A", "font-family": "Martian Mono"}, xf(v)));
+}
+
+/* frontier demo */
+const F = D.frontier, lamVals = D.dial.map(d => d.lam);
+let bi = 6, lamI = lamVals.indexOf(0.5);
+function drawFrontier() {
+  const svg = $("#fchart"); svg.innerHTML = "";
+  const W = 760, H = 360, m = {l: 64, r: 64, t: 18, b: 34};
+  const xs = F.map(f => f.budget / 1e7), xmax = Math.max(...xs);
+  const ymax = Math.max(...F.map(f => f.exp_profit)) / 1e7 * 1.12;
+  const xt = v => m.l + (v / xmax) * (W - m.l - m.r), yt = v => H - m.b - (v / ymax) * (H - m.t - m.b);
+  const mmax = Math.max(...F.map(f => f.marginal_profit_per_rupee || 0)) * 1.15;
+  const yr = v => H - m.b - (v / mmax) * (H - m.t - m.b);
+  axes(svg, W, H, m, xs.filter((_, i) => i % 2 === 0), [0, 1, 2, 3].filter(v => v < ymax), xt, yt, v => v.toFixed(0) + " Cr", v => "₹" + v + " Cr");
+  F.forEach((f, i) => { if (i && f.marginal_profit_per_rupee > 0) { const x = xt(xs[i]); el(svg, "rect", {x: x - 14, y: yr(f.marginal_profit_per_rupee), width: 28, height: H - m.b - yr(f.marginal_profit_per_rupee), fill: "#C6D4E6"}); } });
+  const hur = +$("#h").value / 100;
+  el(svg, "line", {x1: m.l, x2: W - m.r, y1: yr(hur), y2: yr(hur), stroke: "#8FA3BC", "stroke-dasharray": "4 4"});
+  el(svg, "text", {x: W - m.r + 6, y: yr(hur) + 4, "font-size": 11, fill: "#51627A", "font-family": "Martian Mono"}, "hurdle " + pct(hur));
+  const path = k => F.map((f, i) => (i ? "L" : "M") + xt(xs[i]) + " " + yt(f[k] / 1e7)).join(" ");
+  el(svg, "path", {d: path("p5_profit"), fill: "none", stroke: "#C8372D", "stroke-width": 2.5, "stroke-dasharray": "7 5"});
+  el(svg, "path", {d: path("exp_profit"), fill: "none", stroke: "#0F8B6C", "stroke-width": 3.5});
+  const x = xt(xs[bi]);
+  el(svg, "line", {x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: "#13233A", "stroke-width": 1.5});
+  el(svg, "circle", {cx: x, cy: yt(F[bi].exp_profit / 1e7), r: 6, fill: "#0F8B6C", stroke: "#fff", "stroke-width": 2});
+  el(svg, "circle", {cx: x, cy: yt(F[bi].p5_profit / 1e7), r: 5, fill: "#C8372D", stroke: "#fff", "stroke-width": 2});
+}
+function drawDial() {
+  const svg = $("#dchart"); svg.innerHTML = "";
+  const W = 760, H = 210, m = {l: 64, r: 64, t: 26, b: 30};
+  const ds = D.dial, vals = ds.flatMap(d => [d.exp_profit, d.p5_profit]).map(v => v / 1e7);
+  const lo = Math.min(...vals) * 0.95, hi = Math.max(...vals) * 1.03;
+  const xt = i => m.l + i * (W - m.l - m.r) / (ds.length - 1), yt = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
+  el(svg, "text", {x: m.l, y: 14, "font-size": 14, "font-weight": 600, fill: "#13233A"}, "Risk dial at ₹30 Cr: a little expected profit buys a safer worst case");
+  axes(svg, W, H, m, ds.map((_, i) => i), [lo, (lo + hi) / 2, hi], xt, yt, i => "λ " + ds[i].lam, v => v.toFixed(2));
+  ["exp_profit", "p5_profit"].forEach((k, j) => {
+    el(svg, "path", {d: ds.map((d, i) => (i ? "L" : "M") + xt(i) + " " + yt(d[k] / 1e7)).join(" "), fill: "none", stroke: j ? "#C8372D" : "#0F8B6C", "stroke-width": 2.5});
+    ds.forEach((d, i) => el(svg, "circle", {cx: xt(i), cy: yt(d[k] / 1e7), r: i === lamI ? 6 : 3.5, fill: j ? "#C8372D" : "#0F8B6C"}));
+  });
+}
+function readout() {
+  const f = F[bi], hur = +$("#h").value / 100;
+  $("#bo").textContent = cr(f.budget, 0); $("#ho").textContent = pct(hur);
+  const rec = F.filter((r, i) => i === 0 || r.marginal_profit_per_rupee >= hur).pop();
+  const sat = F.filter((r, i) => i === 0 || r.marginal_profit_per_rupee > 0.005).pop();
+  const d = D.dial[lamI];
+  $("#read").innerHTML = [
+    ["Capital deployed", cr(f.spend)], ["Expected profit", cr(f.exp_profit)], ["Worst-5% profit", cr(f.p5_profit)],
+    ["Return on capital", pct(f.exp_profit / f.spend)], ["Next ₹1 earns", "₹" + (f.shadow_price || 0).toFixed(2)]
+  ].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("");
+  const over = f.budget > rec.budget;
+  $("#call").innerHTML = `Recommended budget <b>${cr(rec.budget, 0)}</b>: the last rupee still clears a ${pct(hur)} hurdle. ` +
+    (over ? `At ${cr(f.budget, 0)} you are past that point; capital beyond ${cr(sat.budget, 0)} sits idle.` : `There is room to deploy more before returns fall below the hurdle.`) +
+    `<br>At λ ${d.lam}: expected ${cr(d.exp_profit)}, worst 5% ${cr(d.p5_profit)}.`;
+  drawFrontier(); drawDial();
+}
+$("#b").max = F.length - 1;
+lamVals.forEach((v, i) => { const b = document.createElement("button"); b.textContent = v; b.setAttribute("aria-pressed", i === lamI); b.onclick = () => { lamI = i; [...$("#lam").children].forEach((c, j) => c.setAttribute("aria-pressed", j === i)); readout(); }; $("#lam").appendChild(b); });
+$("#b").oninput = e => { bi = +e.target.value; readout(); };
+$("#h").oninput = readout;
+readout();
+
+/* steps */
+const L = Object.fromEntries(D.log.map(l => [l.stage, l]));
+const steps = [
+  ["Ingest", "Bookings, cancels, sold-outs, searches, quotes, contracts, events, FX and capacity, checked against one schema."],
+  ["Unconstrain", `Sold-out weeks hide demand. Pooled EM recovers it: peak error ${pct(D.unc.raw_mape)} → ${pct(D.unc.em_mape)}.`],
+  ["Forecast", `LightGBM quantiles give a P10-P90 range, conformally calibrated to ${pct(D.forecast.coverage_p10_p90)} coverage. Beats seasonal naive.`],
+  ["Time", "A learned supplier price path decides buy now or wait for a cheaper quote."],
+  ["Simulate", `300 joint futures. Hotel and air into one destination move together (ρ ${D.struct.rd.toFixed(2)}).`],
+  ["Optimise", "Mean-CVaR linear program: one budget, exposure caps, optional hard stop-loss. HiGHS, seconds."],
+  ["Act", "Playbook with reasons; buyers approve or override; outcomes feed tomorrow."]
+];
+$("#steps").innerHTML = steps.map(([t, p], i) => `<li><span class="k">${i + 1}</span><h3>${t}</h3><p>${p}</p></li>`).join("");
+
+/* signals */
+(function () {
+  const svg = $("#schart"), s = [...D.signals].sort((a, b) => b.best_lead_weeks - a.best_lead_weeks);
+  const names = {GOA: "Goa", JAI: "Jaipur", KER: "Kerala", DXB: "Dubai", BKK: "Bangkok", SIN: "Singapore", DPS: "Bali", MLE: "Maldives", LHR: "London", CDG: "Paris"};
+  const W = 520, rowH = 31, x0 = 96, xmax = 9;
+  s.forEach((r, i) => {
+    const y = 8 + i * rowH, w = (r.best_lead_weeks / xmax) * (W - x0 - 90);
+    el(svg, "text", {x: x0 - 10, y: y + 17, "text-anchor": "end", "font-size": 14, fill: "#13233A"}, names[r.dest] || r.dest);
+    el(svg, "rect", {x: x0, y: y + 3, width: w, height: 20, fill: "#13233A", rx: 2});
+    el(svg, "text", {x: x0 + w + 8, y: y + 18, "font-size": 12.5, fill: "#51627A", "font-family": "Martian Mono"}, r.best_lead_weeks + " wk  r " + r.corr.toFixed(2));
+  });
+})();
+$("#src").innerHTML = [
+  ["Bookings and cancellations", "demand, lead time, cancel rate", "the target; cancellations decide net sellable units"],
+  ["Sold-out flags", "censoring", "without them the model under-buys exactly the peak weeks"],
+  ["Search interest", "forward intent", "moves 4-8 weeks before demand"],
+  ["Holidays and events", "known spikes", "Diwali, year-end, Sunburn, F1"],
+  ["FX rates", "affordability, INR price", "weaker rupee cuts outbound demand"],
+  ["Air seat capacity", "fare pressure", "capacity cuts raise fares and dent hotel demand"],
+  ["Supplier quotes", "price path, availability", "decides buy now versus wait"],
+  ["Contract terms", "downside protection", "refundability is an option with a price"]
+].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+/* stress */
+(function () {
+  const svg = $("#rchart"), st = D.stress, labels = [...new Set(st.map(r => r.label))];
+  const pols = [["InvenAlpha (Mean-CVaR)", "#13233A"], ["Per-SKU newsvendor", "#8FA3BC"], ["Markup-first rule", "#C8372D"]];
+  const short = {"Base case": "Base case", "Dubai demand -35% (geopolitical shock)": "Dubai -35%", "INR falls 8%: outbound demand -16%, INR prices +8%": "Rupee -8%",
+    "Cancellations +15 pts (pandemic-style scare)": "Cancels +15 pts", "Airline capacity -20%: fares +12%, hotel demand -8%": "Seats -20%", "Global slowdown: all demand -18%, prices -6%": "Slowdown"};
+  const W = 1120, H = 330, m = {l: 70, r: 10, t: 14, b: 40};
+  const v = st.map(r => r.p5_profit / 1e7), lo = Math.min(0, ...v) * 1.1, hi = Math.max(...v) * 1.1;
+  const yt = x => H - m.b - (x - lo) / (hi - lo) * (H - m.t - m.b), gw = (W - m.l - m.r) / labels.length;
+  [lo, 0, hi / 2, hi].forEach(t => { el(svg, "line", {x1: m.l, x2: W - m.r, y1: yt(t), y2: yt(t), stroke: t === 0 ? "#13233A" : "#D9E0E9"}); el(svg, "text", {x: m.l - 8, y: yt(t) + 4, "text-anchor": "end", "font-size": 12, fill: "#51627A", "font-family": "Martian Mono"}, "₹" + t.toFixed(1) + " Cr"); });
+  labels.forEach((lab, gi) => {
+    pols.forEach(([p, c], pi) => {
+      const r = st.find(x => x.label === lab && x.policy === p); if (!r) return;
+      const val = r.p5_profit / 1e7, x = m.l + gi * gw + 22 + pi * 40, y0 = yt(0), y1 = yt(val);
+      el(svg, "rect", {x, y: Math.min(y0, y1), width: 34, height: Math.abs(y1 - y0), fill: c});
+    });
+    el(svg, "text", {x: m.l + gi * gw + gw / 2 - 6, y: H - 14, "text-anchor": "middle", "font-size": 14, fill: "#13233A"}, short[lab] || lab);
+  });
+})();
+
+/* playbook + contracts */
+$("#pb").innerHTML = D.playbook.slice(0, 10).map(r => `<tr><td class="m">${r.rank}</td><td class="m">${esc(r.sku_id)}</td>
+<td><span class="tag ${r.action.startsWith("WAIT") ? "w" : ""}">${esc(r.action)}</span></td><td class="m">${r.buy_qty}</td><td class="m">₹${r.unit_cost.toLocaleString("en-IN")}</td>
+<td class="m">₹${(r.sell_band_lo / 1e3).toFixed(1)}k-${(r.sell_band_hi / 1e3).toFixed(1)}k</td><td class="m pos">${lk(r.exp_profit)}</td><td>${esc(r.stop_loss)}</td><td>${esc(r.reasons).split("; ").slice(0, 3).join("<br>")}</td></tr>`).join("");
+$("#ct").innerHTML = D.contracts.slice(0, 5).map(r => `<tr><td class="m">${esc(r.sku_id)}</td><td class="m">${pct(r.refund_now)}</td><td class="m">${pct(r.refund_target)}</td>
+<td class="m">₹${Math.round(r.value_per_unit).toLocaleString("en-IN")}</td><td>Worth paying up to <b>${r.breakeven_premium_pct.toFixed(1)}%</b> more per unit</td></tr>`).join("");
+
+/* proof */
+const order = ["Today's practice", "Markup-first rule", "Pro-rata rule", "Per-SKU newsvendor", "InvenAlpha (Mean-CVaR)"];
+$("#proofi").textContent = `Average over ${D.nworlds} independent simulated markets, ₹30 Cr budget. Each market fits on its own history, then plays its unseen season 300 times. Slump = the same season with demand 25% lower, a shock the history never showed.`;
+$("#mw").innerHTML = order.map(p => { const b = mw("base", p), s = mw("slump", p); const me = p.startsWith("InvenAlpha");
+  return `<tr${me ? ' style="font-weight:600"' : ""}><td>${p === "Today's practice" ? "Today's practice (last-year forecast, buy now, rank by markup)" : p}</td><td class="m ${b.exp_profit < 0 ? "neg" : ""}">${cr(b.exp_profit)}</td><td class="m ${b.p5_profit < 0 ? "neg" : ""}">${cr(b.p5_profit)}</td><td class="m">${pct(b.loss_prob)}</td><td class="m ${s.exp_profit < 0 ? "neg" : ""}">${cr(s.exp_profit)}</td><td class="m">${pct(s.loss_prob)}</td></tr>`; }).join("");
+$("#log").innerHTML = D.log.map(l => { const k = Object.entries(l).filter(([a]) => !["stage", "seconds"].includes(a)).slice(0, 2).map(([a, b]) => `${a} ${typeof b === "number" ? (Math.abs(b) < 5 ? b.toFixed(2) : Math.round(b)) : b}`).join(", ");
+  return `<tr><td><b>${l.stage}</b></td><td class="m">${l.seconds}s ${k ? "· " + esc(k) : ""}</td></tr>`; }).join("");
+</script>
+</body>
+</html>
