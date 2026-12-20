@@ -1,3 +1,6 @@
+# Live now
+Terminal: https://samik123mit.github.io/InvenAlpha/ (GitHub Pages, branch `gh-pages` = contents of `app/`). To redeploy: copy `app/` to the `gh-pages` branch and push.
+
 # Deploy
 
 ## 1. Website (static, 2 min)
