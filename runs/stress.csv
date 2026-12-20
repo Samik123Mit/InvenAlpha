@@ -1,0 +1,19 @@
+scenario,label,policy,exp_profit,p5_profit,cvar95_loss,loss_prob
+base,Base case,InvenAlpha (Mean-CVaR),26725103.987128355,19224126.397299297,-16575743.151241008,0.0
+base,Base case,Markup-first rule,8431915.524989361,-6543577.065664535,13006179.42801238,0.16666666666666666
+base,Base case,Per-SKU newsvendor,26523192.961499266,19147042.421960168,-16851539.276970003,0.0
+dest_crash,Dubai demand -35% (geopolitical shock),InvenAlpha (Mean-CVaR),21627513.6928906,12501893.266499996,-9413142.566402134,0.0
+dest_crash,Dubai demand -35% (geopolitical shock),Markup-first rule,-4297769.561085866,-19929335.070477117,26007892.570372052,0.6666666666666666
+dest_crash,Dubai demand -35% (geopolitical shock),Per-SKU newsvendor,22336500.839778487,13544791.72498346,-10826883.78959658,0.0
+inr_fall,"INR falls 8%: outbound demand -16%, INR prices +8%",InvenAlpha (Mean-CVaR),42985418.305230156,33112291.097682737,-29237797.641504493,0.0
+inr_fall,"INR falls 8%: outbound demand -16%, INR prices +8%",Markup-first rule,6882614.8821971305,-10515437.770731041,18864963.572451413,0.27666666666666667
+inr_fall,"INR falls 8%: outbound demand -16%, INR prices +8%",Per-SKU newsvendor,43636444.62849063,34077301.88648949,-30839443.37118427,0.0
+cancel_spike,Cancellations +15 pts (pandemic-style scare),InvenAlpha (Mean-CVaR),16972644.406650748,7133074.7892343905,-3465993.761012173,0.01
+cancel_spike,Cancellations +15 pts (pandemic-style scare),Markup-first rule,-23154823.151265707,-39613887.55632607,47223145.98674355,0.9833333333333333
+cancel_spike,Cancellations +15 pts (pandemic-style scare),Per-SKU newsvendor,18375694.207437135,8842475.799333295,-5749661.640785535,0.0033333333333333335
+capacity_cut,"Airline capacity -20%: fares +12%, hotel demand -8%",InvenAlpha (Mean-CVaR),40845196.389624685,32430689.91052378,-29572701.9880857,0.0
+capacity_cut,"Airline capacity -20%: fares +12%, hotel demand -8%",Markup-first rule,21339764.26647935,4696833.585903672,2312392.798083931,0.03
+capacity_cut,"Airline capacity -20%: fares +12%, hotel demand -8%",Per-SKU newsvendor,40319006.34912993,32364861.380333524,-29625316.41169013,0.0
+recession,"Global slowdown: all demand -18%, prices -6%",InvenAlpha (Mean-CVaR),1132248.3048686313,-7638232.746686968,11164688.938650835,0.41
+recession,"Global slowdown: all demand -18%, prices -6%",Markup-first rule,-35118016.64367568,-50504315.45893415,57600011.77999415,1.0
+recession,"Global slowdown: all demand -18%, prices -6%",Per-SKU newsvendor,2325737.452226189,-6455205.4921817435,9112618.207812166,0.33666666666666667

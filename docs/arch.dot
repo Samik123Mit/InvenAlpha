@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="#0A101C", fontname="Helvetica", fontcolor="#E6EDF3", pad=0.4, nodesep=0.35, ranksep=0.6, dpi=170, label="InvenAlpha: system architecture", labelloc=t, fontsize=22];
+  node [shape=box, style="rounded,filled", fillcolor="#101A2B", color="#2DD4BF", fontcolor="#E6EDF3", fontname="Helvetica", fontsize=11, penwidth=1.3];
+  edge [color="#8B98A9", fontcolor="#8B98A9", fontname="Helvetica", fontsize=9, penwidth=1.1];
+  subgraph cluster_src { label="1  Sources (connectors)"; color="#1C2A40"; fontcolor="#F5B544"; style=rounded;
+    s1 [label="Bookings, cancels,\nsold-out flags"]; s2 [label="Search / look-to-book\n(Google Trends proxy)"];
+    s3 [label="Supplier quotes +\ncontract terms"]; s4 [label="Events, holidays,\nFX, air capacity"]; }
+  subgraph cluster_ing { label="2  Ingest + feature store"; color="#1C2A40"; fontcolor="#F5B544"; style=rounded;
+    c [label="Connector layer\n(simulator | Kaggle CSV | TBO DWH)\nschema validation"]; fs [label="Feature store\n(Parquet / PostgreSQL)\n1 row per SKU-week"]; }
+  subgraph cluster_ml { label="3  Intelligence"; color="#1C2A40"; fontcolor="#F5B544"; style=rounded;
+    em [label="EM unconstraining\n(pooled Tobit)"]; fc [label="LightGBM quantile\nP10/P50/P90 + CQR"];
+    ss [label="Signal scanner\n(lead-lag)"]; pp [label="Price-path +\navailability model"]; }
+  subgraph cluster_risk { label="4  Risk + decision"; color="#1C2A40"; fontcolor="#F5B544"; style=rounded;
+    mc [label="Copula Monte Carlo\n(base + stress library)"]; lp [label="Mean-CVaR LP\n(HiGHS)\nbudget, caps, stop-loss"];
+    desk [label="Desk analytics\nfrontier · stress · contracts\nreplay · reason codes"]; }
+  subgraph cluster_srv { label="5  Serve + act"; color="#1C2A40"; fontcolor="#F5B544"; style=rounded;
+    api [label="FastAPI\n/v1/plan /v1/approvals ..."]; ui [label="Cockpit (Streamlit)\nbuyers · revenue · risk"];
+    audit [label="Approval audit log"]; }
+  s1->c; s2->c; s3->c; s4->c; c->fs; fs->em->fc; fs->ss; fs->pp; ss->fc [label="features"];
+  fc->mc; pp->lp [label="cost, timing"]; mc->lp; lp->desk; desk->api; api->ui; ui->audit [label="approve /\noverride"];
+  audit->fs [label="actuals + decisions\nnightly feedback", style=dashed, color="#F5B544"];
+}

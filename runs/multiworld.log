@@ -1,0 +1,20 @@
+1 27.2
+2 22.2
+3 28.2
+4 27.5
+5 31.5
+6 33.9
+                              exp_profit  ...  vs_todays_practice
+world policy                              ...                    
+base  InvenAlpha (Mean-CVaR)       4.174  ...             -45.408
+      Markup-first rule            2.692  ...             -29.639
+      Per-SKU newsvendor           4.213  ...             -45.824
+      Pro-rata rule                3.844  ...             -41.895
+      Today's practice            -0.094  ...               0.000
+slump InvenAlpha (Mean-CVaR)       1.345  ...              -1.282
+      Markup-first rule           -2.577  ...              -0.460
+      Per-SKU newsvendor           1.362  ...              -1.285
+      Pro-rata rule                0.623  ...              -1.130
+      Today's practice            -4.773  ...               0.000
+
+[10 rows x 5 columns]

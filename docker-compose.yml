@@ -1,0 +1,7 @@
+services:
+  invenalpha:
+    build: .
+    ports: ["8501:8501", "8000:8000"]
+    environment:
+      INVENALPHA_RUN_DIR: /app/runs
+    volumes: ["./runs:/app/runs"]

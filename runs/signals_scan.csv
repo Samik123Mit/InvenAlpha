@@ -1,0 +1,31 @@
+dest,signal,best_lead_weeks,corr,confidence
+BKK,Search interest,6.0,0.9570544676784563,high
+BKK,FX (INR),0.0,-0.8022452367012503,low (3 YoY seasons)
+BKK,Air seat capacity,0.0,-0.5071265901785477,low (3 YoY seasons)
+CDG,Search interest,8.0,0.9515111780849583,high
+CDG,FX (INR),0.0,-0.5240093106455683,low (3 YoY seasons)
+CDG,Air seat capacity,0.0,-0.7816665070246762,low (3 YoY seasons)
+DPS,Search interest,7.0,0.9644050839035204,high
+DPS,FX (INR),0.0,0.7781448092482115,low (3 YoY seasons)
+DPS,Air seat capacity,4.0,-0.10341232042552008,low (3 YoY seasons)
+DXB,Search interest,6.0,0.952194908011351,high
+DXB,FX (INR),1.0,0.9463337705117636,low (3 YoY seasons)
+DXB,Air seat capacity,0.0,0.6462260459978489,low (3 YoY seasons)
+GOA,Search interest,4.0,0.9540813592102543,high
+GOA,FX (INR),,,n/a (domestic)
+GOA,Air seat capacity,2.0,-0.43204348744915705,low (3 YoY seasons)
+JAI,Search interest,4.0,0.9661639528222172,high
+JAI,FX (INR),,,n/a (domestic)
+JAI,Air seat capacity,2.0,0.5708692536421032,low (3 YoY seasons)
+KER,Search interest,5.0,0.9489998868549147,high
+KER,FX (INR),,,n/a (domestic)
+KER,Air seat capacity,0.0,0.2458336249670874,low (3 YoY seasons)
+LHR,Search interest,8.0,0.9678067993844487,high
+LHR,FX (INR),0.0,-0.9373655429293934,low (3 YoY seasons)
+LHR,Air seat capacity,0.0,-0.30063308172542597,low (3 YoY seasons)
+MLE,Search interest,7.0,0.9579050268277679,high
+MLE,FX (INR),4.0,-0.04930907402630825,low (3 YoY seasons)
+MLE,Air seat capacity,1.0,-0.7237767696775359,low (3 YoY seasons)
+SIN,Search interest,6.0,0.9499235329098403,high
+SIN,FX (INR),0.0,0.8087940462948173,low (3 YoY seasons)
+SIN,Air seat capacity,0.0,0.0892018802774446,low (3 YoY seasons)

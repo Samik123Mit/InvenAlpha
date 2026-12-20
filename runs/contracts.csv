@@ -1,0 +1,31 @@
+sku_id,contract,refund_now,refund_target,term,value_change,value_per_unit,breakeven_premium_pct,advice,discount_needed_pct
+H-MLE-01-W52,allotment,0.616,0.9,+30 pts release right,47253.83006430545,665.5469023141613,1.6993843895265073,Ask for 90% release; worth paying up to 1.7% more per unit,
+H-MLE-01-W51,allotment,0.532,0.83,+30 pts release right,38974.37322333176,506.16069121210074,1.307604668712963,Ask for 83% release; worth paying up to 1.3% more per unit,
+H-DXB-03-W52,allotment,0.634,0.9,+30 pts release right,36345.0127861721,132.16368285880762,0.9077799495762595,Ask for 90% release; worth paying up to 0.9% more per unit,
+H-DXB-02-W52,allotment,0.513,0.81,+30 pts release right,36024.84508693311,125.52210831684012,0.6989370695297072,Ask for 81% release; worth paying up to 0.7% more per unit,
+A-BOMCDG-1-W52,allotment,0.579,0.88,+30 pts release right,33591.18478951452,559.8530798252419,1.2001547872352984,Ask for 88% release; worth paying up to 1.2% more per unit,
+A-DELLHR-2-W51,hard_block,0.043,0.34,+30 pts release right,33411.36023339722,506.23273080904886,1.1816156881468303,Ask for 34% release; worth paying up to 1.2% more per unit,
+A-BOMCDG-2-W51,hard_block,0.031,0.33,+30 pts release right,25497.958018144593,318.7244752268074,0.7519569556617925,Ask for 33% release; worth paying up to 0.8% more per unit,
+A-DELLHR-2-W52,hard_block,0.1,0.4,+30 pts release right,24672.475457086926,465.5184048506967,1.047702732513095,Ask for 40% release; worth paying up to 1.0% more per unit,
+A-DELBKK-1-W51,allotment,0.664,0.9,+30 pts release right,22972.325211766292,126.91892382191321,0.78758252449217,Ask for 90% release; worth paying up to 0.8% more per unit,
+H-SIN-04-W52,allotment,0.69,0.9,+30 pts release right,22128.611331608612,117.70537942345007,0.6087999349511227,Ask for 90% release; worth paying up to 0.6% more per unit,
+A-BOMCDG-2-W52,hard_block,0.065,0.36,+30 pts release right,22011.516819848446,379.5089106870422,0.9593600447398418,Ask for 36% release; worth paying up to 1.0% more per unit,
+H-BKK-04-W52,allotment,0.762,0.9,+30 pts release right,21019.120196443517,114.23434889371477,0.5242993799050614,Ask for 90% release; worth paying up to 0.5% more per unit,
+H-SIN-02-W52,allotment,0.55,0.85,+30 pts release right,20971.179653644445,118.48124098104206,0.8110709267595981,Ask for 85% release; worth paying up to 0.8% more per unit,
+H-DXB-02-W51,allotment,0.777,0.9,+30 pts release right,20881.342169454787,85.93144925701559,0.5391269794655599,Ask for 90% release; worth paying up to 0.5% more per unit,
+H-SIN-04-W51,allotment,0.688,0.9,+30 pts release right,20599.46165081463,104.03768510512438,0.5214137478330295,Ask for 90% release; worth paying up to 0.5% more per unit,
+A-DELBKK-2-W52,hard_block,0.06,0.0,convert to non-refundable,-824.0519871977158,-6.059205788218499,-0.036111840921500084,Accept a hard block only at >= 0.0% discount,0.036111840921500084
+H-DXB-01-W51,hard_block,0.071,0.0,convert to non-refundable,-1013.2932617226616,-4.757245360200289,-0.030522554601567366,Accept a hard block only at >= 0.0% discount,0.030522554601567366
+A-BOMDXB-1-W51,hard_block,0.07,0.0,convert to non-refundable,-1211.7852620934136,-8.29989905543434,-0.043598776358850344,Accept a hard block only at >= 0.0% discount,0.043598776358850344
+A-DELLHR-2-W49,hard_block,0.067,0.0,convert to non-refundable,-1596.5849606691627,-55.054653816178025,-0.16213050237306428,Accept a hard block only at >= 0.2% discount,0.16213050237306428
+A-BOMGOA-1-W51,hard_block,0.098,0.0,convert to non-refundable,-1603.0710071937647,-6.56996314423674,-0.07847543172762471,Accept a hard block only at >= 0.1% discount,0.07847543172762471
+A-BOMGOA-2-W51,hard_block,0.09,0.0,convert to non-refundable,-1644.4345917184837,-5.729737253374508,-0.07549060939887363,Accept a hard block only at >= 0.1% discount,0.07549060939887363
+A-BOMMLE-2-W51,hard_block,0.064,0.0,convert to non-refundable,-1688.2641241298988,-28.614646171693202,-0.14772661936857615,Accept a hard block only at >= 0.1% discount,0.14772661936857615
+A-DELLHR-1-W51,hard_block,0.062,0.0,convert to non-refundable,-1834.925691288663,-45.87314228221658,-0.09082901403231344,Accept a hard block only at >= 0.1% discount,0.09082901403231344
+A-BLRSIN-2-W52,hard_block,0.092,0.0,convert to non-refundable,-2166.7699540778995,-17.907189703123137,-0.08925479590850388,Accept a hard block only at >= 0.1% discount,0.08925479590850388
+A-BOMDXB-2-W51,hard_block,0.085,0.0,convert to non-refundable,-2476.5534656988457,-14.15173408970769,-0.06942569706489252,Accept a hard block only at >= 0.1% discount,0.06942569706489252
+A-BOMCDG-2-W49,hard_block,0.083,0.0,convert to non-refundable,-2512.040853631217,-54.60958377459168,-0.1488932676461861,Accept a hard block only at >= 0.1% discount,0.1488932676461861
+A-BOMDXB-1-W50,hard_block,0.085,0.0,convert to non-refundable,-2706.860421260819,-28.19646272146686,-0.1890857210398797,Accept a hard block only at >= 0.2% discount,0.1890857210398797
+A-DELDPS-1-W51,hard_block,0.09,0.0,convert to non-refundable,-2822.4857624776196,-39.20119114552249,-0.14365198851376926,Accept a hard block only at >= 0.1% discount,0.14365198851376926
+A-BLRSIN-2-W50,hard_block,0.075,0.0,convert to non-refundable,-3110.8575277994387,-43.20635455276998,-0.2676476153922442,Accept a hard block only at >= 0.3% discount,0.2676476153922442
+A-BOMCDG-2-W52,hard_block,0.065,0.0,convert to non-refundable,-3510.027377439663,-60.51771340413212,-0.15298264310536366,Accept a hard block only at >= 0.2% discount,0.15298264310536366

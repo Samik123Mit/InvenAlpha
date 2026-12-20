@@ -1,0 +1,8 @@
+digraph P { graph [rankdir=LR, bgcolor="#0A101C", dpi=170, pad=0.3, nodesep=0.25, label="Nightly batch (≈30 s for 240 SKUs x 300 scenarios on 2 CPUs) + on-demand what-if (≈8 s re-solve)", labelloc=b, fontcolor="#8B98A9", fontname="Helvetica", fontsize=12];
+ node [shape=box, style="rounded,filled", fillcolor="#101A2B", color="#2DD4BF", fontcolor="#E6EDF3", fontname="Helvetica", fontsize=11];
+ edge [color="#8B98A9"];
+ a [label="1 Ingest\nvalidate schema"]; b [label="2 Unconstrain\nEM Tobit"]; c [label="3 Forecast\nquantile GBM + CQR"];
+ d [label="4 Time\nbuy now vs wait"]; e [label="5 Simulate\ncopula MC"]; f [label="6 Optimise\nMean-CVaR LP"]; g [label="7 Playbook\n+ desk analytics"];
+ h [label="Buyer approves\n/ overrides", fillcolor="#1d2a1d", color="#F5B544"];
+ a->b->c->d->e->f->g->h; h->a [style=dashed, color="#F5B544", label=" feedback", fontcolor="#F5B544", fontsize=9];
+ w [label="What-if\nbudget · λ · stop-loss · robust", fillcolor="#132238"]; w->f [style=dotted]; }
