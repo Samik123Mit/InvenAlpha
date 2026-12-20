@@ -7,7 +7,7 @@ InvenAlpha tells TBO which hotel rooms and flight seats to **pre-buy**, **how ma
 
 ## Live MVP: InvenAlpha terminal
 **Open it:** https://samik123mit.github.io/InvenAlpha/ (no install, runs in the browser)  
-Demo video: `media/InvenAlpha_Demo_TheMusafirs.mp4` · Deck: `media/InvenAlpha_TheMusafirs_VoyageHack4.pptx`
+Demo video (narrated): `media/InvenAlpha_Demo_Voiceover.mp4` · Deck: `media/InvenAlpha_TheMusafirs_VoyageHack4.pptx`
 
 `app/` is a trading-terminal web app (no server needed): ticker tape, candlestick demand charts with forecast cones, order ticket, AI auto-trade (Mean-CVaR LP solved by HiGHS compiled to WebAssembly in the browser), season-live simulator with stop-loss alerts, black-swan shocks, strategy lab and CSV upload. Run locally: `cd app && python -m http.server 8000`, open http://localhost:8000.
 
