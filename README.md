@@ -5,11 +5,19 @@ InvenAlpha tells TBO which hotel rooms and flight seats to **pre-buy**, **how ma
 
 ![architecture](docs/img/architecture.png)
 
-## Live MVP: InvenAlpha terminal
+## Live MVP: InvenAlpha buying desk
 **Open it:** https://samik123mit.github.io/InvenAlpha/ (no install, runs in the browser)  
-Demo video (narrated): `media/InvenAlpha_Demo_Voiceover.mp4` · Deck: `media/InvenAlpha_TheMusafirs_VoyageHack4.pptx`
+Demo video (narrated): `media/InvenAlpha_Demo_Voiceover.mp4` · Deck: `media/InvenAlpha_TheMusafirs_VoyageHack4.pptx` (both show the first version of the screens, now the analyst view)
 
-`app/` is a trading-terminal web app (no server needed): ticker tape, candlestick demand charts with forecast cones, order ticket, AI auto-trade (Mean-CVaR LP solved by HiGHS compiled to WebAssembly in the browser), season-live simulator with stop-loss alerts, black-swan shocks, strategy lab and CSV upload. Run locally: `cd app && python -m http.server 8000`, open http://localhost:8000.
+`app/` is a static web app that follows a travel buyer's work in five pages:
+
+1. **Desk:** demand by destination beside the budget and risk controls. Move the budget and the plan updates.
+2. **Market:** type a request ("40 rooms, 3 nights, Goa, 14 to 20 Dec"), compare suppliers, check the demand candles and buy from the order ticket.
+3. **Buy list:** orders grouped by supplier, with a ready email and a planned, requested or confirmed status.
+4. **Positions:** enter units sold; see what to return before the refund date, or where to lower the price.
+5. **Simulate:** play the season, run black-swan shocks and compare budgets.
+
+Light theme by default, with a dark switch. The Mean-CVaR LP is solved in the browser by HiGHS compiled to WebAssembly; plans for round budgets are computed ahead (`app/plans.js`). The original ten-page terminal is kept as the analyst view (`app/analyst.html`). Run locally: `cd app && python -m http.server 8000`, open http://localhost:8000.
 
 ## Run the Python engine (3 commands)
 ```bash
@@ -46,7 +54,7 @@ Honest read: the forecast + scenario stack drives most of the gain. A newsvendor
 Other measured results: EM unconstraining cuts error on sold-out weeks 28% → 23% and peak-week under-count 33% → 7%; LightGBM beats seasonal naive (MAPE 48% vs 66%); conformal calibration lifts P10-P90 coverage 42% → 84%; the signal scanner recovers search lead times of 4-8 weeks per destination (r ≥ 0.95); LP solves 72.5k variables in ~8 s.
 
 ## Repo map
-`app/` live terminal · `invenalpha/` engine · `api/` FastAPI · `ui/` cockpit · `site/` showcase website · `scripts/` nightly, backtest, screenshots · `tests/` · `docs/` HLD, LLD, UI/UX, data sources, assumptions, demo script.
+`app/` live buying desk and analyst view · `invenalpha/` engine · `api/` FastAPI · `ui/` cockpit · `site/` showcase website · `scripts/` nightly, backtest, screenshots · `tests/` · `docs/` HLD, LLD, UI/UX, data sources, assumptions, demo script.
 
 ## Honesty
 All numbers come from a simulator calibrated to public data, not TBO data. Refund shares, release deadlines, contract mix and pre-buy discounts are **assumptions** to validate with TBO (`docs/ASSUMPTIONS.md`). A modelled CVaR limit is a risk target, not a guaranteed financial stop-loss.
