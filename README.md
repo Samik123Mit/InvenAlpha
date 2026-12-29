@@ -17,6 +17,8 @@ Demo video (narrated): `media/InvenAlpha_Demo_Voiceover.mp4` · Deck: `media/Inv
 4. **Positions:** enter units sold; see what to return before the refund date, or where to lower the price.
 5. **Simulate:** play the season, run black-swan shocks and compare budgets.
 
+**Added after submission (29 Dec 2026):** *Supplier replied* on the Buy list reads a supplier's email with fixed rules, suggests a new plan and waits for approval. *Ask InvenAlpha* answers prepared questions from the live plan and simulator. No AI model runs on the public site. The submitted version is kept on the `backup-live-submitted` branch.
+
 Light theme by default, with a dark switch. The Mean-CVaR LP is solved in the browser by HiGHS compiled to WebAssembly; plans for round budgets are computed ahead (`app/plans.js`). The original ten-page terminal is kept as the analyst view (`app/analyst.html`). Run locally: `cd app && python -m http.server 8000`, open http://localhost:8000.
 
 ## Run the Python engine (3 commands)

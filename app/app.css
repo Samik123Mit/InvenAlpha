@@ -119,3 +119,17 @@ footer{padding-block:14px 36px;font-size:13px;color:var(--mu)}
 .sup summary{grid-template-columns:minmax(0,1fr) auto 20px}.sup summary>:nth-child(2){display:none}.sup summary>:nth-child(4){grid-column:1;grid-row:2;justify-self:start}
 .stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--ln)}.stack td{border:0;text-align:left;padding:4px 0}.stack.bk tr{padding-inline:10px}.stack td:first-child,.stack .full{grid-column:1/-1}.stack td[data-l]::before{content:attr(data-l);display:block;font:12.5px Inter,sans-serif;color:var(--mu)}}
 @media (max-width:600px){.wrap{padding-inline:12px}header{padding-inline:12px}header{column-gap:6px}.tools button{padding:0 5px;font-size:12.5px}#skin{gap:5px}#skin i{width:32px}#skin[aria-checked=true] i::after{transform:translateX(12px)}.tools [data-act=data]{display:none}nav a{padding:0 9px;font-size:13.5px}nav a span{display:none}.figs b{font-size:21px}.pn{padding:13px}}
+
+/* supplier reply assistant */
+.rp{margin:12px 0}.rp input{width:104px}.rp input.ch{border-color:var(--fc);border-width:2px;font-weight:700}
+.rs{grid-template-columns:repeat(3,1fr)}.rs .hi{background:color-mix(in srgb,var(--up) 12%,var(--p1))}
+@media(max-width:560px){.rs{grid-template-columns:1fr}}
+
+/* Ask InvenAlpha panel */
+#askb{font-weight:700}
+#ask{position:fixed;right:0;top:0;bottom:0;width:min(460px,100vw);z-index:40;background:var(--p1);border-left:1px solid var(--ln);box-shadow:-8px 0 24px rgba(0,0,0,.14);padding:18px;display:flex;flex-direction:column;gap:10px}#ask[hidden]{display:none}
+#alog{flex:1;overflow-y:auto;min-height:0}.aq{font-weight:700;margin:14px 0 6px}.aa p{margin:8px 0}.aa ul{margin:8px 0;padding-left:20px}.aa .as{list-style:"✓  ";color:var(--mu);font-size:13px;padding-left:18px}
+.at{font-size:13.5px;margin:8px 0}.at th,.at td{padding:6px 5px}.ach{display:grid;gap:6px}.ach .btn{text-align:left;justify-content:flex-start;white-space:normal;font-size:14px;min-height:38px;padding:7px 12px}
+#af{display:flex;gap:8px}#af input{flex:1;min-width:0}
+@media(min-width:1300px){.asking main,.asking .tape{margin-right:460px}}
+@media(max-width:1750px){.asking .mt .hm{display:none}}
