@@ -16,12 +16,13 @@
   <a class="logo" href="#plan" aria-label="InvenAlpha, go to plan">Inven<b>α</b></a>
   <nav id="nav" aria-label="Main"></nav>
   <div class="pill" id="pill" role="status"><i></i><span>Market open, loading the AI</span></div>
-  <div class="tools"><button data-act="skin" id="skin" role="switch" aria-checked="false"><i></i>Dark</button><button data-act="tour">Show me how</button><button data-act="data">Your data</button><button data-act="help">Help</button><button data-act="signin" id="who">Sign in</button></div>
+  <div class="tools"><button data-act="ask" id="askb" aria-expanded="false" aria-controls="ask">Ask InvenAlpha</button><button data-act="skin" id="skin" role="switch" aria-checked="false"><i></i>Dark</button><button data-act="tour">Show me how</button><button data-act="data">Your data</button><button data-act="help">Help</button><button data-act="signin" id="who">Sign in</button></div>
 </header>
 <div class="tape" id="tape" aria-label="Destination ticker"></div>
 <main id="view" tabindex="-1"><p class="wrap loading">Loading stock and prices</p></main>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="coach"></div>
+<aside id="ask" aria-label="Ask InvenAlpha" hidden></aside>
 <dialog id="dlg"></dialog>
 <script src="engine.js"></script>
 <script src="plans.js"></script>
