@@ -516,7 +516,7 @@ const TABS = [["plan", "🏠", "Desk"], ["find", "📈", "Market"], ["orders", "
 function go(p) { S.page = p; try { if (location.hash !== "#" + p) history.pushState(null, "", "#" + p); } catch (e) {} render(); scrollTo(0, 0); }
 function render() {
   clearInterval(Z.run); Z.run = null; const a = document.activeElement?.id;
-  $("#nav").innerHTML = TABS.map(([k, i, t]) => `<a href="#${k}" ${k === S.page ? 'aria-current="page"' : ""}><span aria-hidden="true">${i}</span>${t}</a>`).join(""); $("#nav [aria-current]").scrollIntoView({ block: "nearest", inline: "center" });
+  $("#nav").innerHTML = TABS.map(([k, i, t]) => `<a href="#${k}" ${k === S.page ? 'aria-current="page"' : ""}><span aria-hidden="true">${i}</span>${t}</a>`).join("") + `<a href="procurement.html"><span aria-hidden="true">📅</span>Pre-buy planner</a>`; $("#nav [aria-current]").scrollIntoView({ block: "nearest", inline: "center" });
   $("#who").textContent = S.user ? S.user.name : "Sign in";
   $("#view").innerHTML = V[S.page][0]() + `<footer class="wrap">${S.custom ? "Running on your file." : "Sample season: simulated prices and demand, planned from 28 Sep 2026 for December travel."} Hotels and flights are unnamed samples. <a href="analyst.html">Open the analyst view</a></footer>`; V[S.page][1]?.(); tape();
   if (a && a !== "view") document.getElementById(a)?.focus({ preventScroll: true });
