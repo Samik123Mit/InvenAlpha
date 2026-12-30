@@ -1,0 +1,79 @@
+{
+ "seed": 4,
+ "drift": 0.15,
+ "check": {
+  "bookings_match": true,
+  "demand_match": true,
+  "history_rows": 47040
+ },
+ "forecast": {
+  "previous_last_year_split": 0.339063363848573,
+  "simple_recent_split": 0.313235449823499,
+  "hybrid": 0.3371888286542702,
+  "new_no_recency": 0.3500274224469183,
+  "new": 0.3488367397458355,
+  "hotel_total_previous": 0.237843330923958,
+  "hotel_total_new": 0.2520179773134117,
+  "coverage_new": 0.8214743589743589,
+  "n": 6240
+ },
+ "buying": {
+  "previous_as_reported": {
+   "spend": 297771102.3718344,
+   "exp_profit": 33313374.333892714,
+   "p5": 30308395.77999386,
+   "loss_prob": 0.0
+  },
+  "previous_split_last_year": {
+   "spend": 299498941.8031524,
+   "exp_profit": 27809607.81165014,
+   "p5": 24280697.59330249,
+   "loss_prob": 0.0,
+   "unsold": 0.03521948739398428,
+   "hotel_unsold": 0.04743343191715055,
+   "hotel_nights": 12195.903834017314
+  },
+  "previous_split_recent": {
+   "spend": 296475191.8711925,
+   "exp_profit": 28797047.354182523,
+   "p5": 25488968.319678273,
+   "loss_prob": 0.0,
+   "unsold": 0.02986953347185639,
+   "hotel_unsold": 0.03936732469649362,
+   "hotel_nights": 12195.903834017314
+  },
+  "new": {
+   "spend": 265799370.67084214,
+   "exp_profit": 29321446.107817948,
+   "p5": 26452163.589449707,
+   "loss_prob": 0.0,
+   "unsold": 0.018779406567040358,
+   "hotel_unsold": 0.02375931758377503,
+   "hotel_nights": 11103.392423833775
+  },
+  "hybrid": {
+   "spend": 298593753.5645953,
+   "exp_profit": 28182709.384745225,
+   "p5": 24667215.999091268,
+   "loss_prob": 0.0,
+   "unsold": 0.03239448385255339,
+   "hotel_unsold": 0.043174183744999595,
+   "hotel_nights": 12195.903834017314
+  }
+ },
+ "lp": {
+  "status": "optimal",
+  "s": 16.034350395202637
+ },
+ "over_allot": 0,
+ "importance": {
+  "search_yoy": 13178.0,
+  "share_ly": 4494.0,
+  "search_level": 3702.0,
+  "lag_52_dest": 3687.0,
+  "share_recent_chg": 3566.0,
+  "week": 2809.0,
+  "dest_c": 2474.0,
+  "lag_52": 2318.0
+ }
+}

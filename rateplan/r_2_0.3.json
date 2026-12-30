@@ -1,0 +1,79 @@
+{
+ "seed": 2,
+ "drift": 0.3,
+ "check": {
+  "bookings_match": true,
+  "demand_match": true,
+  "history_rows": 47040
+ },
+ "forecast": {
+  "previous_last_year_split": 0.4336489687604197,
+  "simple_recent_split": 0.34445877200444236,
+  "hybrid": 0.38564414337734815,
+  "new_no_recency": 0.5328085335919444,
+  "new": 0.38003872675918665,
+  "hotel_total_previous": 0.27697767105983734,
+  "hotel_total_new": 0.2795826168234438,
+  "coverage_new": 0.8903846153846153,
+  "n": 6240
+ },
+ "buying": {
+  "previous_as_reported": {
+   "spend": 289980909.3359692,
+   "exp_profit": 31815485.98494724,
+   "p5": 28530639.45890471,
+   "loss_prob": 0.0
+  },
+  "previous_split_last_year": {
+   "spend": 298266917.82487607,
+   "exp_profit": 26780194.40526106,
+   "p5": 23201113.179114744,
+   "loss_prob": 0.0,
+   "unsold": 0.05538766233329362,
+   "hotel_unsold": 0.06843246917802837,
+   "hotel_nights": 12576.433924500214
+  },
+  "previous_split_recent": {
+   "spend": 297471843.8696114,
+   "exp_profit": 29120593.737754174,
+   "p5": 25616829.518434864,
+   "loss_prob": 0.0,
+   "unsold": 0.044172594667979515,
+   "hotel_unsold": 0.051664573361524635,
+   "hotel_nights": 12576.433924500212
+  },
+  "new": {
+   "spend": 255109277.98322937,
+   "exp_profit": 28836902.20407028,
+   "p5": 26294291.863393348,
+   "loss_prob": 0.0,
+   "unsold": 0.033592605687424504,
+   "hotel_unsold": 0.03555237333481953,
+   "hotel_nights": 10289.331222106257
+  },
+  "hybrid": {
+   "spend": 299448446.86531025,
+   "exp_profit": 28444556.46713945,
+   "p5": 24792506.062264323,
+   "loss_prob": 0.0,
+   "unsold": 0.04725398287012317,
+   "hotel_unsold": 0.056271625042857876,
+   "hotel_nights": 12576.433924500212
+  }
+ },
+ "lp": {
+  "status": "optimal",
+  "s": 11.408750295639038
+ },
+ "over_allot": 0,
+ "importance": {
+  "search_yoy": 16547.0,
+  "share_recent_chg": 9690.0,
+  "share_ly": 4583.0,
+  "week": 4176.0,
+  "lag_52_dest": 3942.0,
+  "search_level": 3497.0,
+  "lag_52": 2824.0,
+  "plan_c": 2719.0
+ }
+}

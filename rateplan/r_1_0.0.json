@@ -1,0 +1,79 @@
+{
+ "seed": 1,
+ "drift": 0.0,
+ "check": {
+  "bookings_match": true,
+  "demand_match": true,
+  "history_rows": 47040
+ },
+ "forecast": {
+  "previous_last_year_split": 0.3642849440217466,
+  "simple_recent_split": 0.3554667515688566,
+  "hybrid": 0.3621637455841022,
+  "new_no_recency": 0.38144923245279155,
+  "new": 0.3875998521068856,
+  "hotel_total_previous": 0.2914593655913761,
+  "hotel_total_new": 0.32575844735933224,
+  "coverage_new": 0.8137820512820513,
+  "n": 6240
+ },
+ "buying": {
+  "previous_as_reported": {
+   "spend": 212170543.98950768,
+   "exp_profit": 7052295.9197036885,
+   "p5": 4714857.700496169,
+   "loss_prob": 0.0
+  },
+  "previous_split_last_year": {
+   "spend": 213572638.31923753,
+   "exp_profit": 2316923.359871015,
+   "p5": -76142.88769477601,
+   "loss_prob": 0.06333333333333334,
+   "unsold": 0.054422229140668965,
+   "hotel_unsold": 0.06910121726935903,
+   "hotel_nights": 9535.24925018295
+  },
+  "previous_split_recent": {
+   "spend": 211942465.7013555,
+   "exp_profit": 2841288.81149445,
+   "p5": 371910.8520347238,
+   "loss_prob": 0.02,
+   "unsold": 0.051995855964825255,
+   "hotel_unsold": 0.06551324829956895,
+   "hotel_nights": 9535.249250182951
+  },
+  "new": {
+   "spend": 179028790.10496837,
+   "exp_profit": 6118113.9694486465,
+   "p5": 4261670.383556175,
+   "loss_prob": 0.0,
+   "unsold": 0.02524896106894059,
+   "hotel_unsold": 0.026095158500070936,
+   "hotel_nights": 7722.4839012481025
+  },
+  "hybrid": {
+   "spend": 213278427.11711746,
+   "exp_profit": 2534832.009086521,
+   "p5": 85697.45823608489,
+   "loss_prob": 0.04,
+   "unsold": 0.05386626771416758,
+   "hotel_unsold": 0.06827909626730277,
+   "hotel_nights": 9535.24925018295
+  }
+ },
+ "lp": {
+  "status": "optimal",
+  "s": 17.21423053741455
+ },
+ "over_allot": 0,
+ "importance": {
+  "search_yoy": 12939.0,
+  "share_ly": 3963.0,
+  "week": 3601.0,
+  "search_level": 3587.0,
+  "lag_52_dest": 2887.0,
+  "lag_52": 2595.0,
+  "dest_c": 2595.0,
+  "share_recent_chg": 2433.0
+ }
+}

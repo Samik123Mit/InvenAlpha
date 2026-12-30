@@ -1,0 +1,79 @@
+{
+ "seed": 4,
+ "drift": 0.3,
+ "check": {
+  "bookings_match": true,
+  "demand_match": true,
+  "history_rows": 47040
+ },
+ "forecast": {
+  "previous_last_year_split": 0.37182960703067924,
+  "simple_recent_split": 0.3108899167518178,
+  "hybrid": 0.3384995175036633,
+  "new_no_recency": 0.41288816125809674,
+  "new": 0.33527102362506445,
+  "hotel_total_previous": 0.237843330923958,
+  "hotel_total_new": 0.23312088103659653,
+  "coverage_new": 0.8318910256410257,
+  "n": 6240
+ },
+ "buying": {
+  "previous_as_reported": {
+   "spend": 297771102.3718344,
+   "exp_profit": 33313374.333892714,
+   "p5": 30308395.77999386,
+   "loss_prob": 0.0
+  },
+  "previous_split_last_year": {
+   "spend": 299587921.2808298,
+   "exp_profit": 25225172.38022335,
+   "p5": 21338612.643070936,
+   "loss_prob": 0.0,
+   "unsold": 0.04749817065127948,
+   "hotel_unsold": 0.06594596064607816,
+   "hotel_nights": 12195.903834017314
+  },
+  "previous_split_recent": {
+   "spend": 295572069.7821277,
+   "exp_profit": 28258120.634173706,
+   "p5": 24533384.1555102,
+   "loss_prob": 0.0,
+   "unsold": 0.031399314578756554,
+   "hotel_unsold": 0.04167377043640097,
+   "hotel_nights": 12195.903834017314
+  },
+  "new": {
+   "spend": 264282088.5494338,
+   "exp_profit": 28994877.933015347,
+   "p5": 26193038.29246052,
+   "loss_prob": 0.0,
+   "unsold": 0.018532535580532028,
+   "hotel_unsold": 0.02332935893427135,
+   "hotel_nights": 11005.837096088704
+  },
+  "hybrid": {
+   "spend": 297299250.00517035,
+   "exp_profit": 27317918.668748453,
+   "p5": 23645920.721186493,
+   "loss_prob": 0.0,
+   "unsold": 0.035812684603120704,
+   "hotel_unsold": 0.048327793319423495,
+   "hotel_nights": 12195.903834017314
+  }
+ },
+ "lp": {
+  "status": "optimal",
+  "s": 12.123448610305786
+ },
+ "over_allot": 0,
+ "importance": {
+  "search_yoy": 11230.0,
+  "share_recent_chg": 7428.0,
+  "share_ly": 4717.0,
+  "lag_52_dest": 3645.0,
+  "week": 3564.0,
+  "search_level": 3322.0,
+  "dest_c": 2472.0,
+  "lag_52": 2319.0
+ }
+}

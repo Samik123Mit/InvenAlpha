@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvenAlpha pre-buy planner</title>
+<link rel="icon" href="data:,"><link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="procure.css">
+<script>try{document.documentElement.dataset.skin=JSON.parse(localStorage.getItem("ia2_theme"))||"light"}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header>
+  <a class="logo" href="index.html" aria-label="InvenAlpha, back to the buying desk">Inven<b>α</b></a>
+  <nav id="nav" aria-label="Pre-buy planner"></nav>
+  <div class="tools"><button id="skin" role="switch" aria-checked="false"><i></i>Dark</button><a class="desk" href="index.html">Buying desk</a><button id="demo" class="dm">Launch Demo</button></div>
+</header>
+<div class="src" id="src"></div>
+<main id="view" tabindex="-1"></main>
+<div id="tip" role="status" hidden></div>
+<div id="coach"></div>
+<footer class="wrap" id="foot"></footer>
+<script src="procure-core.js"></script><script src="procure-plus.js"></script><script src="procure-results.js"></script><script src="procure-ui.js"></script>
+</body></html>

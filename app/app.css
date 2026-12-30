@@ -133,3 +133,4 @@ footer{padding-block:14px 36px;font-size:13px;color:var(--mu)}
 #af{display:flex;gap:8px}#af input{flex:1;min-width:0}
 @media(min-width:1300px){.asking main,.asking .tape{margin-right:460px}}
 @media(max-width:1750px){.asking .mt .hm{display:none}}
+@media(max-width:1560px){.pill{display:none}}nav a{flex:none}

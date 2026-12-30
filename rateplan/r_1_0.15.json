@@ -1,0 +1,93 @@
+{
+ "seed": 1,
+ "drift": 0.15,
+ "check": {
+  "bookings_match": true,
+  "demand_match": true,
+  "history_rows": 47040
+ },
+ "forecast": {
+  "previous_last_year_split": 0.3751019555244181,
+  "simple_recent_split": 0.35266452178604935,
+  "hybrid": 0.37202111331250304,
+  "new_no_recency": 0.38540739510010286,
+  "new": 0.377015798060083,
+  "hotel_total_previous": 0.2914593655913761,
+  "hotel_total_new": 0.29922689048084544,
+  "coverage_new": 0.8206730769230769,
+  "n": 6240
+ },
+ "buying": {
+  "previous_as_reported": {
+   "spend": 212170543.98950768,
+   "exp_profit": 7052295.9197036885,
+   "p5": 4714857.700496169,
+   "loss_prob": 0.0
+  },
+  "previous_split_last_year": {
+   "spend": 213565716.07147837,
+   "exp_profit": 2158190.311807155,
+   "p5": -438782.384659481,
+   "loss_prob": 0.09666666666666666,
+   "unsold": 0.0550064145294189,
+   "hotel_unsold": 0.06996507410239161,
+   "hotel_nights": 9535.24925018295
+  },
+  "previous_split_recent": {
+   "spend": 212969311.1090827,
+   "exp_profit": 2704210.344007889,
+   "p5": 167365.77384574874,
+   "loss_prob": 0.04666666666666667,
+   "unsold": 0.052737346790602935,
+   "hotel_unsold": 0.06660971857906317,
+   "hotel_nights": 9535.24925018295
+  },
+  "new": {
+   "spend": 180271313.35914734,
+   "exp_profit": 5581668.166624846,
+   "p5": 3612359.0288085835,
+   "loss_prob": 0.0,
+   "unsold": 0.02912530943634195,
+   "hotel_unsold": 0.0312486496603106,
+   "hotel_nights": 7723.304342436368
+  },
+  "hybrid": {
+   "spend": 214075050.17615226,
+   "exp_profit": 2200382.6651856634,
+   "p5": -379765.0118027476,
+   "loss_prob": 0.09666666666666666,
+   "unsold": 0.05471942329209811,
+   "hotel_unsold": 0.06954068940165381,
+   "hotel_nights": 9535.24925018295
+  }
+ },
+ "lp": {
+  "status": "optimal",
+  "s": 16.0203595161438
+ },
+ "over_allot": 0,
+ "importance": {
+  "search_yoy": 12924.0,
+  "share_ly": 3950.0,
+  "share_recent_chg": 3495.0,
+  "search_level": 3324.0,
+  "week": 3021.0,
+  "year": 2882.0,
+  "lag_52_dest": 2834.0,
+  "lag_52": 2701.0,
+  "dest_c": 2396.0,
+  "plan_c": 1834.0,
+  "wcos": 1187.0,
+  "star_or_cabin": 855.0,
+  "event_uplift": 726.0,
+  "wsin": 722.0,
+  "cap_chg": 576.0,
+  "fx_chg": 463.0,
+  "triple": 272.0,
+  "intl": 186.0,
+  "meal_c": 179.0,
+  "refundable": 108.0,
+  "deluxe": 21.0,
+  "product_c": 0.0
+ }
+}

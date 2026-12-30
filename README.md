@@ -19,6 +19,8 @@ Demo video (narrated): `media/InvenAlpha_Demo_Voiceover.mp4` · Deck: `media/Inv
 
 **Added after submission (29 Dec 2026):** *Supplier replied* on the Buy list reads a supplier's email with fixed rules, suggests a new plan and waits for approval. *Ask InvenAlpha* answers prepared questions from the live plan and simulator. No AI model runs on the public site. The submitted version is kept on the `backup-live-submitted` branch.
 
+**Added after the mentor discussion (30 Dec 2026):** the [pre-buy planner](https://samik123mit.github.io/InvenAlpha/procurement.html) covers hotel comparison, a 365-day calendar, rate-plan demand, booking pace, a what-if simulator, portfolio budget allocation, buy-or-wait, backtesting, CSV upload and PDF/CSV reports. It runs on illustrative data with transparent formulas; backtests use a simulated past. The rate-plan model comparison, SHAP and ablation figures come from `rateplan/`. Checks: `node tests/procure.test.js && node tests/plus.test.js`.
+
 Light theme by default, with a dark switch. The Mean-CVaR LP is solved in the browser by HiGHS compiled to WebAssembly; plans for round budgets are computed ahead (`app/plans.js`). The original ten-page terminal is kept as the analyst view (`app/analyst.html`). Run locally: `cd app && python -m http.server 8000`, open http://localhost:8000.
 
 ## Run the Python engine (3 commands)
