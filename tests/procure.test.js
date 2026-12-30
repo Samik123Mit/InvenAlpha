@@ -1,0 +1,25 @@
+// node tests/procure.test.js : acceptance checks for the pre-buy planner
+const C = require("../app/procure-core.js"), A = require("assert"); let n = 0; const t = (m, f) => { f(); n++; console.log("ok  " + m); }, near = (a, b, e = 1e-6) => A(Math.abs(a - b) < e, `${a} vs ${b}`);
+const b = { prev: 20, cur: 25, search: .2, conv: .05, conv0: .05, cancel: .1, vol: .2, event: 0, cost: 12000, spot: 15000, sell: 16500, recovery: 3000, release: 0, existing: 0, maxQ: 60, budget: 1e6 }, q = o => C.simulate({ ...b, ...o }).d.q;
+t("more searches with lower conversion reduces quantity", () => A(q({ search: .4, conv: .03 }) < q({})));
+t("search growth without extra bookings, through the funnel", () => { const f = k => C.decide({ ...b, maxQ: 200, budget: 5e6, mean: C.funnel({ raw: k[0], qualified: 1, bookings: k[1], nights: 1, cancel: .1 }).kept, cv: Math.sqrt(.04 + 1 / k[1]) }).q; A(f([1200, 48]) < f([1000, 50])); A(f([1200, 84]) > f([1200, 60])); });
+const c = { ...b, cost: 10000, spot: 12000, sell: 13000, recovery: 5000 }, X = C.simulate({ ...c, prev: 2, cur: 5 }), Y = C.simulate(c);
+t("panel example: 150% / +3 / 4.5 and 25% / +5 / 22.5", () => { near(X.f.pct, 1.5); near(X.f.abs, 3); near(X.f.retained, 4.5); near(Y.f.pct, .25); near(Y.f.abs, 5); near(Y.f.retained, 22.5); });
+t("B outranks A on comparable terms", () => A(Y.d.profit > X.d.profit && Y.d.q > X.d.q));
+t("price can make A win", () => A(C.simulate({ ...c, prev: 2, cur: 5, cost: 6000, recovery: 5000 }).d.profit > C.simulate({ ...c, cost: 11500 }).d.profit));
+t("volatility can lower B", () => A(C.simulate({ ...c, vol: 1 }).d.q < Y.d.q));
+t("higher cancellation lowers quantity", () => A(q({ cancel: .35 }) < q({})));
+t("no discount gives zero buy", () => { A.equal(q({ cost: 15000 }), 0); A.equal(q({ cost: 15500 }), 0); A.equal(C.simulate({ ...b, cost: 15000 }).d.status, "avoid"); });
+t("higher recovery raises quantity", () => A(q({ recovery: 9000 }) > q({ recovery: 0 })));
+t("stock held, contract and budget are respected", () => { A(q({ existing: 10 }) <= q({}) - 9); A(q({ maxQ: 5 }) === 5); A(q({ budget: 60000 }) === 5); A.equal(q({ maxQ: 0 }), 0); });
+t("quantity is the true best over whole numbers", () => { const r = C.simulate(b).d, m = Math.max(...r.curve.filter(p => p.feasible).map(p => p.profit)); near(r.profit / m, 1, 2e-4); A(Math.abs(r.q - r.target) <= 1.01, r.q + " " + r.target); });
+t("bad inputs are flagged, never NaN", () => { for (const o of [{ cost: NaN }, { spot: NaN }, { cost: 0 }, { prev: 0 }, { cur: 0 }, { prev: 0, cur: 0 }, { vol: 0 }, { cancel: 1 }, { conv: 0 }, { spot: 0 }, { release: 1 }]) { const r = C.simulate({ ...b, ...o }); A([r.d.q, r.d.profit, r.d.capital, r.d.demand].every(isFinite), JSON.stringify(o)); } A(C.unit({ cost: NaN, spot: 1 }).err.length); });
+t("pickup example: 40%, 45, 27", () => { const p = C.pickup(18, 12, 30); near(p.completion, .4); near(p.final, 45); near(p.remaining, 27); A.equal(C.pickup(3, 0, 30).final, null); });
+t("funnel handles zero denominators", () => { const f = C.funnel({ raw: 0, prev: 0, qualified: 1, bookings: 0, nights: 1, cancel: 0 }); A.equal(f.conversion, null); A.equal(f.lookToBook, null); A.equal(f.searchGrowth, null); });
+t("365 dates: plans add to hotel totals, money reconciles, limits hold", () => { C.PROPS.forEach((P, pi) => { for (let i = 0; i < 365; i++) { const d = C.day(pi, i), s = k => C.sum(d.rows.map(r => r[k])); A.equal(s("q"), d.q === 0 ? 0 : s("q")); A(d.q <= P.cap); near(C.view(d).q, s("q")); let z = 0; for (const m of C.DIM.meal) z += C.view(d, { meal: m }).q; A.equal(z, s("q")); near(C.sum(d.rows.map(r => r.q * r.u.cost)), s("capital"), .01); near(C.sum(d.rows.map(r => r.sold * r.u.gain - r.unsold * r.u.over)), s("profit"), .01); near(C.view(d).profit, d.profit, 1e-3 + Math.abs(d.profit) * 1e-9 + 0); near(C.view(d).q, d.q); A(d.rem >= 0 && d.final >= d.I.cur); } }); });
+t("different dates get different quantities, some zero", () => { const Q = Array.from({ length: 365 }, (_, i) => C.day(0, i).q); A(new Set(Q).size > 8); A(Q.filter(x => !x).length > 20); });
+t("demo date matches the pickup example", () => { const d = C.day(0, C.LEELA_DAY); A.equal(new Date(C.SNAP + C.LEELA_DAY * C.DAY).toISOString().slice(0, 10), "2027-01-25"); near(d.final, 45); near(d.rem, 27); });
+t("meal plan and occupancy change forecast and price", () => { const d = C.day(0, 30), p = f => { const v = C.view(d, f); return [v.final, v.rows[0].u.cost]; }; A.notDeepEqual(p({ meal: "EP" }), p({ meal: "CP" })); A.notDeepEqual(p({ occ: "Single" }), p({ occ: "Triple" })); });
+t("every filter option exists in some plan", () => { for (const [k, d] of [["room", "room"], ["occ", "occ"], ["meal", "meal"], ["canc", "canc"]]) for (const o of C.DIM[d]) A(C.PLANS.some(p => p[k] === o), o); });
+t("CSV checks", () => { const h = C.SCHEMA.join(","); A(C.validate("a").fatal); A(C.validate("hotel_id\n1").need.length); const r = C.validate(h + '\nH1,"X, Y",B,2026-12-01,2026-12-02,2027-02-30,2027-02-02,D,D,CP,R,1,1,-2,no,,1,1,1,1,A,0'); A.equal(r.nBad, 1); A(r.bad[0].e.length >= 2); });
+console.log(n + " checks passed");
