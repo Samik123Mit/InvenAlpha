@@ -134,3 +134,8 @@ footer{padding-block:14px 36px;font-size:13px;color:var(--mu)}
 @media(min-width:1300px){.asking main,.asking .tape{margin-right:460px}}
 @media(max-width:1750px){.asking .mt .hm{display:none}}
 @media(max-width:1560px){.pill{display:none}}nav a{flex:none}
+
+/* pre-buy planner on the home page */
+.pbx{padding:16px 0 0}.pbx .btn{margin-top:0;flex:none}.pbg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.pbg a{border:1px solid var(--ln);border-radius:8px;padding:11px 13px;text-decoration:none;color:var(--tx);background:var(--p2)}.pbg a:hover{border-color:var(--gold)}.pbg span{display:block;font-size:13px;color:var(--mu)}.pbg b{display:block;font-size:17px;line-height:1.3;margin:2px 0}.pbg small{display:block;font-size:12.5px;color:var(--mu)}
+@media(max-width:1060px){.pbg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.pbg{grid-template-columns:1fr}.pbx .btn{width:100%}}
